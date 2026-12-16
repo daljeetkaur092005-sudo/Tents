@@ -263,42 +263,8 @@ export default function Home() {
       {/* PROJECT PLANNER */}
       {/* ================================= */}
 
-      <section className="px-4 py-7 sm:px-8 sm:py-10">
-        <div className="mx-auto max-w-7xl">
 
-          <Link
-            to="/contact"
-            className="group flex items-center gap-4 rounded-2xl border border-[#E8D4C9] bg-[#F3E3D8] p-5 shadow-sm transition duration-300 hover:border-[#A65D42] hover:shadow-md sm:gap-7 sm:p-8"
-          >
-
-            {/* ICON */}
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#A65D42] text-white sm:h-16 sm:w-16">
-              <CalendarDays size={29} />
-            </div>
-
-            {/* TEXT */}
-            <div className="flex-1">
-
-              <h2 className="font-serif text-xl font-bold text-[#49372E] sm:text-3xl">
-                Project Planner
-              </h2>
-
-              <p className="mt-1 text-sm leading-6 text-[#806454] sm:mt-2 sm:text-base">
-                Build an event estimate and request a quote
-              </p>
-
-            </div>
-
-            {/* ARROW */}
-            <ChevronRight
-              size={28}
-              className="shrink-0 text-[#A65D42] transition duration-300 group-hover:translate-x-1"
-            />
-
-          </Link>
-
-        </div>
-      </section>
+      
 
       {/* ================================= */}
       {/* CATEGORY SECTION */}
