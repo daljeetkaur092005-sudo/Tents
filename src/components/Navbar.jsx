@@ -47,7 +47,7 @@ export default function Navbar() {
 
   const closeMenu = () => setIsOpen(false);
 
-  // Category section par scroll karne ka function
+  // CATEGORY SCROLL FUNCTION
   const goToCategory = (isMobile = false) => {
     setActiveLink("Category");
 
@@ -76,6 +76,7 @@ export default function Navbar() {
     }
   };
 
+  // SIDEBAR ANIMATION
   const sidebarVariants = {
     hidden: { x: "-100%" },
     visible: {
@@ -106,6 +107,7 @@ export default function Navbar() {
     }),
   };
 
+  // BRAND
   const BrandName = ({ sidebar = false }) => (
     <Link
       to="/"
@@ -117,7 +119,9 @@ export default function Navbar() {
     >
       <span
         className={`font-serif font-bold tracking-tight text-white ${
-          sidebar ? "text-[27px]" : "text-[22px] sm:text-[26px] lg:text-[29px]"
+          sidebar
+            ? "text-[27px]"
+            : "text-[22px] sm:text-[26px] lg:text-[29px]"
         }`}
       >
         NewPali
@@ -135,14 +139,15 @@ export default function Navbar() {
 
   return (
     <>
-      {/* NAVBAR */}
+      {/* ================= NAVBAR ================= */}
+
       <header className="sticky top-0 z-50 border-b border-[#8E4935] bg-[#A65D42] shadow-sm">
         <div className="mx-auto flex h-[65px] max-w-[1600px] items-center justify-between px-3 sm:h-[70px] sm:px-6 lg:h-[76px] lg:px-10">
 
           {/* LEFT SIDE */}
           <div className="flex min-w-0 items-center gap-3 sm:gap-4">
 
-            {/* MOBILE MENU */}
+            {/* MOBILE MENU BUTTON */}
             <motion.button
               type="button"
               onClick={() => setIsOpen(true)}
@@ -163,7 +168,10 @@ export default function Navbar() {
                 key={link.name}
                 initial={{ opacity: 0, y: -8 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.06, duration: 0.3 }}
+                transition={{
+                  delay: index * 0.06,
+                  duration: 0.3,
+                }}
               >
                 {link.name === "Category" ? (
                   <button
@@ -194,7 +202,7 @@ export default function Navbar() {
             ))}
           </nav>
 
-          {/* RIGHT SIDE ICONS */}
+          {/* RIGHT ICONS */}
           <div className="flex shrink-0 items-center gap-3 sm:gap-5">
 
             {/* SEARCH */}
@@ -216,7 +224,7 @@ export default function Navbar() {
               <CalendarDays size={23} />
             </Link>
 
-            {/* SAVED SHORTLIST */}
+            {/* SAVED */}
             <Link
               to="/saved-shortlist"
               onClick={() => setActiveLink("Saved Shortlist")}
@@ -274,7 +282,8 @@ export default function Navbar() {
         </div>
       </header>
 
-      {/* MOBILE SIDEBAR */}
+      {/* ================= MOBILE SIDEBAR ================= */}
+
       <AnimatePresence>
         {isOpen && (
           <>
@@ -283,6 +292,7 @@ export default function Navbar() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
               onClick={closeMenu}
               className="fixed inset-0 z-[60] bg-black/45 backdrop-blur-[2px] lg:hidden"
             />
@@ -293,9 +303,10 @@ export default function Navbar() {
               initial="hidden"
               animate="visible"
               exit="exit"
-              className="fixed left-0 top-0 z-[70] flex h-[100dvh] w-[290px] max-w-[88vw] flex-col overflow-hidden bg-[#FFF5F0] shadow-2xl lg:hidden"
+              className="fixed inset-y-0 left-0 z-[70] flex h-[100dvh] min-h-[100dvh] w-[290px] max-w-[88vw] flex-col overflow-hidden bg-[#FFF5F0] shadow-2xl lg:hidden"
             >
-              {/* SIDEBAR HEADER */}
+
+              {/* SIDEBAR HEADER - FIXED HEIGHT */}
               <div className="relative flex min-h-[115px] shrink-0 flex-col justify-center border-b border-[#8E4935] bg-[#A65D42] px-6 py-4">
                 <button
                   type="button"
@@ -309,8 +320,8 @@ export default function Navbar() {
                 <BrandName sidebar />
               </div>
 
-              {/* SIDEBAR LINKS */}
-              <div className="flex-1 overflow-y-auto bg-[#FFF5F0] px-4 py-5">
+              {/* SIDEBAR LINKS - ONLY THIS AREA SCROLLS */}
+              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-[#FFF5F0] px-4 py-5">
                 <nav className="flex flex-col gap-2">
                   {sidebarLinks.map((link, index) => {
                     const Icon = link.icon;
@@ -377,7 +388,7 @@ export default function Navbar() {
                 </nav>
               </div>
 
-              {/* SIDEBAR FOOTER */}
+              {/* SIDEBAR FOOTER - FIXED HEIGHT */}
               <div className="shrink-0 border-t border-[#E8C9BB] bg-[#A65D42] px-4 py-4">
                 <p className="text-center text-[11px] font-bold tracking-[3px] text-[#FFE5D2]">
                   NEWPALI TENTS

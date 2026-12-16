@@ -385,7 +385,7 @@ export default function Home() {
           <div className="mt-9 text-center">
 
             <Link
-              to="/tents"
+              to="/"
               className="inline-flex items-center gap-2 rounded-full bg-[#A65D42] px-7 py-3 text-sm font-semibold text-white shadow-sm transition duration-300 hover:bg-[#8E4935]"
             >
               Explore All Categories
