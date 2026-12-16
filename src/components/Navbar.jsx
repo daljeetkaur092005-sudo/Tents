@@ -1,6 +1,6 @@
 
 import React, { useState } from "react";
-import { Link, NavLink } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { motion, AnimatePresence } from "framer-motion";
 
 import {
@@ -21,6 +21,10 @@ import {
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [activeLink, setActiveLink] = useState("Home");
+
+  const navigate = useNavigate();
+  const location = useLocation();
 
   const navLinks = [
     { name: "Home", path: "/" },
@@ -29,6 +33,7 @@ export default function Navbar() {
     { name: "Wedding Decor", path: "/wedding-decor" },
     { name: "Lighting", path: "/lighting" },
     { name: "Decor", path: "/decor" },
+    { name: "Category", path: "/" },
   ];
 
   const sidebarLinks = [
@@ -42,6 +47,35 @@ export default function Navbar() {
 
   const closeMenu = () => setIsOpen(false);
 
+  // Category section par scroll karne ka function
+  const goToCategory = (isMobile = false) => {
+    setActiveLink("Category");
+
+    if (isMobile) {
+      closeMenu();
+    }
+
+    if (location.pathname !== "/") {
+      navigate("/", {
+        state: { scrollToCategory: true },
+      });
+    } else {
+      if (isMobile) {
+        setTimeout(() => {
+          document.getElementById("category")?.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          });
+        }, 350);
+      } else {
+        document.getElementById("category")?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      }
+    }
+  };
+
   const sidebarVariants = {
     hidden: { x: "-100%" },
     visible: {
@@ -53,7 +87,10 @@ export default function Navbar() {
     },
     exit: {
       x: "-100%",
-      transition: { duration: 0.25, ease: "easeInOut" },
+      transition: {
+        duration: 0.25,
+        ease: "easeInOut",
+      },
     },
   };
 
@@ -65,7 +102,6 @@ export default function Navbar() {
       transition: {
         delay: index * 0.06,
         duration: 0.3,
-        ease: "easeOut",
       },
     }),
   };
@@ -73,25 +109,23 @@ export default function Navbar() {
   const BrandName = ({ sidebar = false }) => (
     <Link
       to="/"
-      onClick={closeMenu}
-      className="group flex flex-col leading-none"
+      onClick={() => {
+        setActiveLink("Home");
+        closeMenu();
+      }}
+      className="flex flex-col leading-none"
     >
-      <motion.span
-        whileHover={{ scale: 1.02 }}
+      <span
         className={`font-serif font-bold tracking-tight text-white ${
-          sidebar
-            ? "text-[26px]"
-            : "text-[22px] sm:text-[26px] lg:text-[29px]"
+          sidebar ? "text-[27px]" : "text-[22px] sm:text-[26px] lg:text-[29px]"
         }`}
       >
         NewPali
-      </motion.span>
+      </span>
 
       <span
         className={`mt-1 font-extrabold uppercase text-[#FFE5D2] ${
-          sidebar
-            ? "text-[13px] tracking-[6px]"
-            : "text-[11px] tracking-[6px]"
+          sidebar ? "text-[13px] tracking-[6px]" : "text-[11px] tracking-[6px]"
         }`}
       >
         TENTS
@@ -102,14 +136,13 @@ export default function Navbar() {
   return (
     <>
       {/* NAVBAR */}
-
       <header className="sticky top-0 z-50 border-b border-[#8E4935] bg-[#A65D42] shadow-sm">
         <div className="mx-auto flex h-[65px] max-w-[1600px] items-center justify-between px-3 sm:h-[70px] sm:px-6 lg:h-[76px] lg:px-10">
 
-          {/* LEFT */}
-
+          {/* LEFT SIDE */}
           <div className="flex min-w-0 items-center gap-3 sm:gap-4">
 
+            {/* MOBILE MENU */}
             <motion.button
               type="button"
               onClick={() => setIsOpen(true)}
@@ -117,47 +150,54 @@ export default function Navbar() {
               whileTap={{ scale: 0.88 }}
               className="flex h-9 w-9 shrink-0 items-center justify-center text-white transition hover:text-[#F5D9C8] lg:hidden"
             >
-              <Menu size={26} strokeWidth={2} />
+              <Menu size={26} />
             </motion.button>
-
-            {/* BRAND */}
 
             <BrandName />
           </div>
 
           {/* DESKTOP NAVIGATION */}
-
           <nav className="hidden items-center gap-1 lg:flex">
             {navLinks.map((link, index) => (
               <motion.div
-                key={link.path}
+                key={link.name}
                 initial={{ opacity: 0, y: -8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.06, duration: 0.3 }}
               >
-                <NavLink
-                  to={link.path}
-                  end={link.path === "/"}
-                  className={({ isActive }) =>
-                    `rounded-full px-3 py-2 text-sm font-medium transition-all duration-300 ${
-                      isActive
-                        ? "bg-[#FFF5E9] text-[#A65D42]"
+                {link.name === "Category" ? (
+                  <button
+                    type="button"
+                    onClick={() => goToCategory(false)}
+                    className={`rounded-full px-3 py-2 text-sm font-medium transition-all duration-300 ${
+                      activeLink === "Category"
+                        ? "bg-[#FFF5E9] text-[#A65D42] shadow-sm"
                         : "text-white hover:bg-white/15"
-                    }`
-                  }
-                >
-                  {link.name}
-                </NavLink>
+                    }`}
+                  >
+                    Category
+                  </button>
+                ) : (
+                  <Link
+                    to={link.path}
+                    onClick={() => setActiveLink(link.name)}
+                    className={`rounded-full px-3 py-2 text-sm font-medium transition-all duration-300 ${
+                      activeLink === link.name
+                        ? "bg-[#FFF5E9] text-[#A65D42] shadow-sm"
+                        : "text-white hover:bg-white/15"
+                    }`}
+                  >
+                    {link.name}
+                  </Link>
+                )}
               </motion.div>
             ))}
           </nav>
 
-          {/* RIGHT ICONS */}
-
+          {/* RIGHT SIDE ICONS */}
           <div className="flex shrink-0 items-center gap-3 sm:gap-5">
 
             {/* SEARCH */}
-
             <div className="hidden items-center gap-2 rounded-full border border-white/30 bg-white/10 px-3 py-2 xl:flex">
               <Search size={17} className="text-white" />
               <input
@@ -167,43 +207,41 @@ export default function Navbar() {
             </div>
 
             {/* PROJECT PLANNER */}
-
             <Link
               to="/contact"
+              onClick={() => setActiveLink("Project Planner")}
               aria-label="Project Planner"
-              className="text-white transition duration-300 hover:scale-110 hover:text-[#F5D9C8]"
+              className="text-white transition hover:scale-110 hover:text-[#F5D9C8]"
             >
-              <CalendarDays size={23} strokeWidth={2} />
+              <CalendarDays size={23} />
             </Link>
 
-            {/* SAVED */}
-
+            {/* SAVED SHORTLIST */}
             <Link
               to="/saved-shortlist"
+              onClick={() => setActiveLink("Saved Shortlist")}
               aria-label="Saved Shortlist"
-              className="text-white transition duration-300 hover:scale-110 hover:text-[#F5D9C8]"
+              className="text-white transition hover:scale-110 hover:text-[#F5D9C8]"
             >
-              <Bookmark size={23} strokeWidth={2} />
+              <Bookmark size={23} />
             </Link>
 
             {/* CALL */}
-
             <a
               href="tel:+910000000000"
               aria-label="Call us"
-              className="hidden text-[#32B76A] transition duration-300 hover:scale-110 sm:block"
+              className="hidden text-[#32B76A] transition hover:scale-110 sm:block"
             >
-              <Phone size={25} fill="currentColor" strokeWidth={1.5} />
+              <Phone size={25} fill="currentColor" />
             </a>
 
             {/* WHATSAPP */}
-
             <a
               href="https://wa.me/910000000000"
               target="_blank"
               rel="noreferrer"
               aria-label="WhatsApp"
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-[#25D366] text-white shadow-sm transition duration-300 hover:scale-110"
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-[#25D366] text-white shadow-sm transition hover:scale-110"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -216,21 +254,19 @@ export default function Navbar() {
             </a>
 
             {/* CART */}
-
             <button
               type="button"
               aria-label="Shopping cart"
-              className="hidden text-white transition duration-300 hover:scale-110 hover:text-[#F5D9C8] lg:block"
+              className="hidden text-white transition hover:scale-110 hover:text-[#F5D9C8] lg:block"
             >
               <ShoppingCart size={22} />
             </button>
 
             {/* PROFILE */}
-
             <button
               type="button"
               aria-label="Profile"
-              className="hidden text-white transition duration-300 hover:scale-110 hover:text-[#F5D9C8] xl:block"
+              className="hidden text-white transition hover:scale-110 hover:text-[#F5D9C8] xl:block"
             >
               <UserRound size={22} />
             </button>
@@ -239,92 +275,102 @@ export default function Navbar() {
       </header>
 
       {/* MOBILE SIDEBAR */}
-
       <AnimatePresence>
         {isOpen && (
           <>
             {/* BACKDROP */}
-
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.25 }}
               onClick={closeMenu}
               className="fixed inset-0 z-[60] bg-black/45 backdrop-blur-[2px] lg:hidden"
             />
 
             {/* SIDEBAR */}
-
             <motion.aside
               variants={sidebarVariants}
               initial="hidden"
               animate="visible"
               exit="exit"
-              className="fixed left-0 top-0 z-[70] flex h-[100dvh] w-[255px] max-w-[82vw] flex-col overflow-hidden bg-[#FFF5F0] shadow-2xl lg:hidden"
+              className="fixed left-0 top-0 z-[70] flex h-[100dvh] w-[290px] max-w-[88vw] flex-col overflow-hidden bg-[#FFF5F0] shadow-2xl lg:hidden"
             >
-
               {/* SIDEBAR HEADER */}
-
-              <div className="relative flex min-h-[105px] shrink-0 flex-col justify-center border-b border-[#8E4935] bg-[#A65D42] px-5 py-4">
-
+              <div className="relative flex min-h-[115px] shrink-0 flex-col justify-center border-b border-[#8E4935] bg-[#A65D42] px-6 py-4">
                 <button
                   type="button"
                   onClick={closeMenu}
                   aria-label="Close menu"
-                  className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-white transition duration-300 hover:rotate-90 hover:bg-white/25"
+                  className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-white transition hover:rotate-90 hover:bg-white/25"
                 >
-                  <X size={18} />
+                  <X size={19} />
                 </button>
 
                 <BrandName sidebar />
               </div>
 
               {/* SIDEBAR LINKS */}
-
-              <div className="flex-1 overflow-y-auto bg-[#FFF5F0] px-3 py-3">
-                <nav className="flex flex-col gap-1.5">
+              <div className="flex-1 overflow-y-auto bg-[#FFF5F0] px-4 py-5">
+                <nav className="flex flex-col gap-2">
                   {sidebarLinks.map((link, index) => {
                     const Icon = link.icon;
 
                     return (
                       <motion.div
-                        key={`${link.name}-${index}`}
+                        key={link.name}
                         custom={index}
                         variants={linkVariants}
                         initial="hidden"
                         animate="visible"
                       >
-                        <NavLink
-                          to={link.path}
-                          end={link.path === "/"}
-                          onClick={closeMenu}
-                          className={({ isActive }) =>
-                            `group flex min-h-[46px] items-center justify-between rounded-lg px-3 transition-all duration-200 ${
-                              isActive
+                        {link.name === "Category" ? (
+                          <button
+                            type="button"
+                            onClick={() => goToCategory(true)}
+                            className={`group flex min-h-[49px] w-full items-center justify-between rounded-lg px-4 text-left transition-all duration-200 ${
+                              activeLink === "Category"
                                 ? "bg-[#A65D42] text-white shadow-sm"
                                 : "text-[#49372E] hover:translate-x-1 hover:bg-[#F3E3D8]"
-                            }`
-                          }
-                        >
-                          <div className="flex min-w-0 items-center gap-3">
-                            <Icon
-                              size={19}
-                              strokeWidth={1.8}
-                              className="shrink-0"
-                            />
-
-                            <span className="truncate text-[13px] font-medium tracking-wide">
-                              {link.name}
+                            }`}
+                          >
+                            <span className="flex items-center gap-3">
+                              <Icon size={20} strokeWidth={1.8} />
+                              <span className="text-sm font-medium tracking-wide">
+                                Category
+                              </span>
                             </span>
-                          </div>
 
-                          <ChevronRight
-                            size={16}
-                            strokeWidth={1.8}
-                            className="shrink-0 text-current opacity-50 transition-transform duration-200 group-hover:translate-x-1"
-                          />
-                        </NavLink>
+                            <ChevronRight
+                              size={17}
+                              className="opacity-50 transition group-hover:translate-x-1"
+                            />
+                          </button>
+                        ) : (
+                          <Link
+                            to={link.path}
+                            onClick={() => {
+                              setActiveLink(link.name);
+                              closeMenu();
+                            }}
+                            className={`group flex min-h-[49px] items-center justify-between rounded-lg px-4 transition-all duration-200 ${
+                              activeLink === link.name
+                                ? "bg-[#A65D42] text-white shadow-sm"
+                                : "text-[#49372E] hover:translate-x-1 hover:bg-[#F3E3D8]"
+                            }`}
+                          >
+                            <span className="flex items-center gap-3">
+                              <Icon size={20} strokeWidth={1.8} />
+                              <span className="text-sm font-medium tracking-wide">
+                                {link.name}
+                              </span>
+                            </span>
+
+                            <ChevronRight
+                              size={17}
+                              className="opacity-50 transition group-hover:translate-x-1"
+                            />
+                          </Link>
+                        )}
                       </motion.div>
                     );
                   })}
@@ -332,10 +378,9 @@ export default function Navbar() {
               </div>
 
               {/* SIDEBAR FOOTER */}
-
-              <div className="shrink-0 border-t border-[#E8C9BB] bg-[#A65D42] px-4 py-3">
-                <p className="text-center text-[10px] font-bold tracking-[3px] text-[#FFE5D2]">
-                  NEWPALI TENT
+              <div className="shrink-0 border-t border-[#E8C9BB] bg-[#A65D42] px-4 py-4">
+                <p className="text-center text-[11px] font-bold tracking-[3px] text-[#FFE5D2]">
+                  NEWPALI TENTS
                 </p>
               </div>
             </motion.aside>
