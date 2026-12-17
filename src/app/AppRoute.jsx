@@ -1,42 +1,39 @@
-import React from 'react'
-import {createBrowserRouter,RouterProvider} from "react-router"
-import MainLayout from '../Layout/MainLayout'
-import Home from '../pages/Home'
-import Flowers from '../pages/Flowers'
-import Tents from '../pages/Tents'
-import SplashLayout from '../Layout/SplashLayout'
+import React from "react";
+import { createBrowserRouter, RouterProvider } from "react-router";
 
-const AppRoute = () => {
-    const router=createBrowserRouter([
+import MainLayout from "../Layout/MainLayout";
+import SplashLayout from "../Layout/SplashLayout";
 
-        {
+import Home from "../Features/pages/Home";
+import Subcategories from "../Features/pages/Subcategories";
+import Products from "../Features/pages/Products";
 
-            element:<SplashLayout/>,children:[
-                    {
-        path:"/",
-        element:<MainLayout/>,
-        children:[
-            {
-                path:"",
-                element:<Home/>
-            },
+const router = createBrowserRouter([
+  {
+    element: <SplashLayout />,
+    children: [
+      {
+        path: "/",
+        element: <MainLayout />,
+        children: [
+          {
+            index: true,
+            element: <Home />,
+          },
+          {
+            path: "category/:id",
+            element: <Subcategories />,
+          },
+          {
+            path: "category/:id/:subId",
+            element: <Products />,
+          },
+        ],
+      },
+    ],
+  },
+]);
 
-            {
-                path:"flowers",
-                element:<Flowers/>
-            },
-
-
-             {
-                path:"tents",
-                element:<Tents/>
-            },
-        ]
-    }
-            ]
-        }
-    ])
-  return (<RouterProvider router={router}></RouterProvider> )
+export default function AppRoute() {
+  return <RouterProvider router={router} />;
 }
-
-export default AppRoute
