@@ -7,7 +7,6 @@ import {
   Search,
   Bookmark,
   IndianRupee,
-  MessageCircle,
   Phone,
   X,
 } from "lucide-react";
@@ -20,6 +19,9 @@ const Products = () => {
   const [search, setSearch] = useState("");
   const [wishlist, setWishlist] = useState([]);
   const [sortBy, setSortBy] = useState("default");
+
+  // Image Preview State
+  const [selectedImage, setSelectedImage] = useState(null);
 
   const category = categories.find((item) => item.id === id);
 
@@ -186,13 +188,14 @@ const Products = () => {
               >
 
                 {/* Product Image */}
-                <div className="aspect-[1/1] overflow-hidden bg-[#F3E3D8]">
+                <div className="aspect-square w-full overflow-hidden bg-[#F3E3D8]">
 
                   <img
                     src={product.image}
                     alt={product.title}
                     loading="lazy"
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    onClick={() => setSelectedImage(product)}
+                    className="block h-full w-full cursor-zoom-in object-cover transition duration-500 group-hover:scale-105"
                   />
 
                 </div>
@@ -258,9 +261,13 @@ const Products = () => {
                     aria-label="Enquire on WhatsApp"
                     className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#20B52D] text-white transition hover:bg-[#159524]"
                   >
-                    <svg viewBox="0 0 24 24" className="h-6 w-6" fill="currentColor">
-                <path d="M12.04 2a9.87 9.87 0 0 0-8.48 14.93L2.2 22l5.2-1.36A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.17 8.17 0 0 1-4.16-1.14l-.3-.18-3.08.8.82-3-.2-.31A8.18 8.18 0 1 1 12.04 20.1Zm4.49-6.13c-.25-.12-1.48-.73-1.71-.81-.23-.09-.4-.12-.57.12-.17.25-.65.81-.8.97-.15.17-.3.19-.55.06-.25-.12-1.05-.39-2-1.24-.74-.66-1.24-1.48-1.39-1.73-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.57-1.38-.78-1.89-.2-.49-.41-.42-.57-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.44 1.03 2.61c.12.17 1.77 2.7 4.29 3.78.6.26 1.07.42 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.48-.61 1.69-1.2.21-.58.21-1.08.15-1.19-.06-.1-.23-.16-.48-.29Z" />
-              </svg>
+                    <svg
+                      viewBox="0 0 24 24"
+                      className="h-6 w-6"
+                      fill="currentColor"
+                    >
+                      <path d="M12.04 2a9.87 9.87 0 0 0-8.48 14.93L2.2 22l5.2-1.36A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.17 8.17 0 0 1-4.16-1.14l-.3-.18-3.08.8.82-3-.2-.31A8.18 8.18 0 1 1 12.04 20.1Zm4.49-6.13c-.25-.12-1.48-.73-1.71-.81-.23-.09-.4-.12-.57.12-.17.25-.65.81-.8.97-.15.17-.3.19-.55.06-.25-.12-1.05-.39-2-1.24-.74-.66-1.24-1.48-1.39-1.73-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.57-1.38-.78-1.89-.2-.49-.41-.42-.57-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.44 1.03 2.61c.12.17 1.77 2.7 4.29 3.78.6.26 1.07.42 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.48-.61 1.69-1.2.21-.58.21-1.08.15-1.19-.06-.1-.23-.16-.48-.29Z" />
+                    </svg>
                   </a>
 
                   {/* Phone */}
@@ -311,6 +318,44 @@ const Products = () => {
         )}
 
       </main>
+
+      {/* IMAGE PREVIEW MODAL */}
+      {selectedImage && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4"
+          onClick={() => setSelectedImage(null)}
+        >
+
+          {/* Close Button */}
+          <button
+            onClick={() => setSelectedImage(null)}
+            className="absolute right-5 top-5 z-10 rounded-full bg-white p-2 text-[#49372E] shadow-lg transition hover:bg-[#F3E3D8]"
+            aria-label="Close image"
+          >
+            <X size={24} />
+          </button>
+
+          {/* Preview Image */}
+          <div
+            className="flex max-h-[90vh] max-w-5xl flex-col items-center"
+            onClick={(e) => e.stopPropagation()}
+          >
+
+            <img
+              src={selectedImage.image}
+              alt={selectedImage.title}
+              className="max-h-[80vh] max-w-full rounded-xl object-contain"
+            />
+
+            <h2 className="mt-4 text-center text-base font-semibold text-white">
+              {selectedImage.title}
+            </h2>
+
+          </div>
+
+        </div>
+      )}
+
     </div>
   );
 };

@@ -427,27 +427,27 @@ const productData = {
     {
       id: "american-1",
       title: "American Print Floral",
-      image: "/products/american-01.webp",
+      image: "/category/imgsix.webp",
       price: "Price on Request",
     },
     {
       id: "american-2",
       title: "American Print Designer",
-      image: "/products/american-02.webp",
+      image: "/category/imgsix.webp",
       price: "Price on Request",
     },
   ],
 
   "printed-fabrics/printed-bright-lycra": [  {
-      id: "american-1",
+      id: "printed-fabrics-1",
       title: "American Print Floral",
-      image: "/products/american-01.webp",
+       image: "/categories/imgeight.webp",
       price: "Price on Request",
     },
     {
-      id: "american-2",
+        id: "printed-fabrics-2",
       title: "American Print Designer",
-      image: "/products/american-02.webp",
+       image: "/categories/imgthree.webp",
       price: "Price on Request",
     },],
   "printed-fabrics/printed-micro-rotto": [],
@@ -455,8 +455,59 @@ const productData = {
 
   // Fancy Fabrics subcategory products
 
-  "fancy-fabrics/foil": [],
-  "fancy-fabrics/all-over-sequence": [],
+  "fancy-fabrics/foil": [
+    {
+       id: "foil-01",
+      title: "American Print Floral",
+        image: "/categories/imgeight.webp",
+      price: "Price on Request",
+    },
+    {
+        id: "foil-02",
+      title: "American Print Designer",
+        image: "/categories/imgeight.webp",
+      price: "Price on Request",
+    },
+      {
+       id: "foil-03",
+      title: "American Print Floral",
+        image: "/categories/imgeight.webp",
+      price: "Price on Request",
+    },
+    {
+        id: "foil-04",
+      title: "American Print Designer",
+        image: "/categories/imgeight.webp",
+      price: "Price on Request",
+    },
+  ],
+  "fancy-fabrics/all-over-sequence": [
+
+     {
+       id: "all-over-sequence-01",
+      title: "American Print Floral",
+        image: "/categories/imgseven.webp",
+      price: "Price on Request",
+    },
+    {
+        id: "all-over-sequence02",
+      title: "American Print Designer",
+        image: "/categories/imgseven.webp",
+      price: "Price on Request",
+    },
+      {
+       id: "all-over-sequence-03",
+      title: "American Print Floral",
+        image: "/categories/imgseven.webp",
+      price: "Price on Request",
+    },
+    {
+        id: "all-over-sequence-04",
+      title: "American Print Designer",
+        image: "/categories/imgseven.webp",
+      price: "Price on Request",
+    },
+  ],
   "fancy-fabrics/khichdi-velvet": [],
   "fancy-fabrics/plain-fur": [],
   "fancy-fabrics/fur-with-sequence-work": [],
