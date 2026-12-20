@@ -1,4 +1,3 @@
-
 const rawCategories = [
   {
     id: "shamiyana",

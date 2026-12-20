@@ -1,133 +1,291 @@
-import { useEffect, useState } from "react";
-import { categories as staticCategories } from "../components/categoriesData";
 
-const STORAGE_KEY = "newpali_custom_categories";
+import { useSyncExternalStore } from "react";
+import { categories as initialCategories } from "../components/categoriesData";
 
-const getSavedCategories = () => {
+const STORAGE_KEY = "newpali_categories";
+
+// LOAD CATEGORIES
+const loadCategories = () => {
   try {
-    const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-    return Array.isArray(data) ? data : [];
-  } catch {
-    return [];
+    if (typeof window === "undefined") return initialCategories;
+
+    const savedData = localStorage.getItem(STORAGE_KEY);
+
+    if (savedData) {
+      const parsedData = JSON.parse(savedData);
+
+      if (Array.isArray(parsedData)) {
+        console.log("Loaded Categories:", parsedData);
+        return parsedData;
+      }
+    }
+
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(initialCategories)
+    );
+
+    console.log("Initial Categories:", initialCategories);
+
+    return initialCategories;
+  } catch (error) {
+    console.error("Error loading categories:", error);
+    return initialCategories;
   }
 };
 
-export const getAllCategories = () => {
-  const saved = getSavedCategories();
+let currentCategories = loadCategories();
 
-  return [
-    ...staticCategories.map((category) => {
-      const custom = saved.find((item) => item.id === category.id);
+const listeners = new Set();
 
-      if (!custom) return category;
+const notify = () => listeners.forEach((listener) => listener());
 
-      const oldSubcategories = category.subcategories || [];
-      const customSubcategories = custom.subcategories || [];
+const subscribe = (listener) => {
+  listeners.add(listener);
 
-      const mergedSubcategories = [
-        ...oldSubcategories,
-        ...customSubcategories.filter(
-          (sub) => !oldSubcategories.some((old) => old.id === sub.id)
-        ),
-      ];
-
-      return {
-        ...category,
-        ...custom,
-        products: category.products || [],
-        subcategories: mergedSubcategories,
-      };
-    }),
-
-    ...saved.filter(
-      (item) => !staticCategories.some((category) => category.id === item.id)
-    ),
-  ];
+  return () => listeners.delete(listener);
 };
 
-const updateStorage = (data) => {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-  window.dispatchEvent(new Event("categories-updated"));
+const getSnapshot = () => currentCategories;
+
+const getServerSnapshot = () => initialCategories;
+
+// USE CATEGORIES
+export const useCategories = () => {
+  return useSyncExternalStore(
+    subscribe,
+    getSnapshot,
+    getServerSnapshot
+  );
 };
 
-// Add a new category, optionally with a subcategory
-export const addCategory = (category, subcategory = null) => {
-  const all = getAllCategories();
+// CREATE SLUG
+export const makeSlug = (value) =>
+  value
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 
-  if (all.some((item) => item.id === category.id)) {
-    throw new Error("Category already exists.");
+// SAVE CATEGORIES
+const saveCategories = (updatedCategories) => {
+  try {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(updatedCategories)
+    );
+
+    currentCategories = updatedCategories;
+
+    console.log("Updated Categories:", currentCategories);
+
+    notify();
+
+    return true;
+  } catch (error) {
+    console.error("Error saving categories:", error);
+    return false;
   }
+};
 
-  const saved = getSavedCategories();
-
-  saved.push({
-    ...category,
+// ADD CATEGORY
+export const addCategory = ({ title, image }) => {
+  const newCategory = {
+    id: makeSlug(title),
+    title: title.trim(),
+    image,
     products: [],
-    subcategories: subcategory
-      ? [{ ...subcategory, products: [] }]
-      : [],
-  });
-
-  updateStorage(saved);
-};
-
-// Add a subcategory to an existing category
-export const addSubcategory = (categoryId, subcategory) => {
-  const all = getAllCategories();
-  const parent = all.find((item) => item.id === categoryId);
-
-  if (!parent) {
-    throw new Error("Category not found.");
-  }
+  };
 
   if (
-    (parent.subcategories || []).some((item) => item.id === subcategory.id)
+    currentCategories.some(
+      (cat) => cat.id === newCategory.id
+    )
   ) {
-    throw new Error("Subcategory already exists.");
+    console.error("Category already exists!");
+    return null;
   }
 
-  const saved = getSavedCategories();
-  const index = saved.findIndex((item) => item.id === categoryId);
+  const updatedCategories = [
+    ...currentCategories,
+    newCategory,
+  ];
 
-  if (index !== -1) {
-    saved[index] = {
-      ...saved[index],
-      subcategories: [
-        ...(saved[index].subcategories || []),
-        { ...subcategory, products: [] },
-      ],
-    };
+  if (!saveCategories(updatedCategories)) return null;
+
+  console.log("New Category:", newCategory);
+
+  return newCategory;
+};
+
+// ADD SUBCATEGORY
+export const addSubcategory = ({
+  categoryId,
+  title,
+  image,
+}) => {
+  const category = currentCategories.find(
+    (item) => item.id === categoryId
+  );
+
+  if (!category) {
+    console.error("Category not found!");
+    return null;
+  }
+
+  const newSubcategory = {
+    id: makeSlug(title),
+    title: title.trim(),
+    image,
+    products: [],
+  };
+
+  const existingSubcategories =
+    category.subcategories || [];
+
+  if (
+    existingSubcategories.some(
+      (sub) => sub.id === newSubcategory.id
+    )
+  ) {
+    console.error("Subcategory already exists!");
+    return null;
+  }
+
+  const updatedCategories = currentCategories.map(
+    (item) => {
+      if (item.id !== categoryId) return item;
+
+      return {
+        ...item,
+        subcategories: [
+          ...existingSubcategories,
+          newSubcategory,
+        ],
+      };
+    }
+  );
+
+  if (!saveCategories(updatedCategories)) return null;
+
+  console.log("New Subcategory:", newSubcategory);
+
+  return newSubcategory;
+};
+
+// ADD PRODUCT
+export const addProduct = ({
+  categoryId,
+  subcategoryId,
+  title,
+  price,
+  description,
+  image,
+}) => {
+  const category = currentCategories.find(
+    (item) => item.id === categoryId
+  );
+
+  if (!category) {
+    console.error("Category not found!");
+    return null;
+  }
+
+  const newProduct = {
+    id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+    title: title.trim(),
+    image,
+    price: price || "Price on Request",
+    description: description || "",
+  };
+
+  let updatedCategories;
+
+  // CATEGORY WITH SUBCATEGORIES
+  if (category.subcategories?.length > 0) {
+    if (!subcategoryId) {
+      console.error("Please select a subcategory!");
+      return null;
+    }
+
+    const subcategoryExists =
+      category.subcategories.some(
+        (sub) => sub.id === subcategoryId
+      );
+
+    if (!subcategoryExists) {
+      console.error("Subcategory not found!");
+      return null;
+    }
+
+    updatedCategories = currentCategories.map(
+      (item) => {
+        if (item.id !== categoryId) return item;
+
+        return {
+          ...item,
+          subcategories: item.subcategories.map(
+            (sub) => {
+              if (sub.id !== subcategoryId) return sub;
+
+              return {
+                ...sub,
+
+                // NEW PRODUCT AT TOP
+                products: [
+                  newProduct,
+                  ...(sub.products || []),
+                ],
+              };
+            }
+          ),
+        };
+      }
+    );
   } else {
-    saved.push({
-      id: parent.id,
-      title: parent.title,
-      image: parent.image,
-      products: parent.products || [],
-      subcategories: [
-        ...(parent.subcategories || []),
-        { ...subcategory, products: [] },
-      ],
-    });
+    // CATEGORY WITHOUT SUBCATEGORIES
+    updatedCategories = currentCategories.map(
+      (item) => {
+        if (item.id !== categoryId) return item;
+
+        return {
+          ...item,
+
+          // NEW PRODUCT AT TOP
+          products: [
+            newProduct,
+            ...(item.products || []),
+          ],
+        };
+      }
+    );
   }
 
-  updateStorage(saved);
+  if (!saveCategories(updatedCategories)) return null;
+
+  console.log("Selected Category:", category);
+  console.log("Selected Subcategory:", subcategoryId || "None");
+  console.log("New Product:", newProduct);
+
+  return newProduct;
 };
 
-// Shared reactive category data
-export const useCategories = () => {
-  const [categories, setCategories] = useState(getAllCategories);
+// SYNC BETWEEN TABS
+if (typeof window !== "undefined") {
+  window.addEventListener("storage", (event) => {
+    if (event.key === STORAGE_KEY && event.newValue) {
+      try {
+        currentCategories = JSON.parse(event.newValue);
 
-  useEffect(() => {
-    const refresh = () => setCategories(getAllCategories());
+        notify();
 
-    window.addEventListener("categories-updated", refresh);
-    window.addEventListener("storage", refresh);
-
-    return () => {
-      window.removeEventListener("categories-updated", refresh);
-      window.removeEventListener("storage", refresh);
-    };
-  }, []);
-
-  return categories;
-};
+        console.log(
+          "Categories Updated From Another Tab:",
+          currentCategories
+        );
+      } catch (error) {
+        console.error("Storage Sync Error:", error);
+      }
+    }
+  });
+}

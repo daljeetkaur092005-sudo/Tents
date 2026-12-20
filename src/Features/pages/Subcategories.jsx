@@ -1,5 +1,5 @@
 
-import React from "react";
+import React, { useEffect } from "react";
 import { Link, useParams } from "react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
@@ -8,10 +8,20 @@ import { useCategories } from "../utils/categoryStore";
 const Subcategories = () => {
   const { id } = useParams();
 
-  // Get updated categories from shared store
+  // Get Dynamic Categories
   const categories = useCategories();
 
+  // Find Selected Category
   const category = categories.find((item) => item.id === id);
+
+  // Console Check
+  useEffect(() => {
+    console.log("Subcategories Page Category:", category);
+    console.log(
+      "Subcategories Page Subcategories:",
+      category?.subcategories || []
+    );
+  }, [category]);
 
   if (!category) {
     return (
@@ -49,6 +59,7 @@ const Subcategories = () => {
         </Link>
 
         <div className="mt-7 mb-8">
+
           <p className="text-xs sm:text-sm uppercase tracking-[3px] text-[#A65D42] font-semibold">
             Explore Collection
           </p>
@@ -60,13 +71,16 @@ const Subcategories = () => {
           <p className="text-sm sm:text-base text-[#8C796D] mt-3">
             Explore our exclusive collection and choose your preferred design.
           </p>
+
         </div>
 
         {/* Subcategories */}
         {subcategories.length > 0 ? (
+
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-6">
 
             {subcategories.map((sub) => (
+
               <Link
                 key={sub.id}
                 to={`/category/${id}/${sub.id}`}
@@ -104,10 +118,13 @@ const Subcategories = () => {
                 </div>
 
               </Link>
+
             ))}
 
           </div>
+
         ) : (
+
           <div className="text-center py-16">
 
             <h2 className="text-xl font-semibold text-[#49372E]">
@@ -122,6 +139,7 @@ const Subcategories = () => {
             </Link>
 
           </div>
+
         )}
 
       </div>

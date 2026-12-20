@@ -46,17 +46,21 @@ const slideVariants = {
 };
 
 export default function Home() {
-  // SHARED CATEGORY DATA
-  const categories = useCategories();
-
   const [currentImage, setCurrentImage] = useState(0);
   const [direction, setDirection] = useState(1);
+
+  const categories = useCategories();
 
   const touchStart = useRef(0);
   const mouseStart = useRef(0);
   const isDragging = useRef(false);
 
   const location = useLocation();
+
+  // CHECK DYNAMIC CATEGORIES
+  useEffect(() => {
+    console.log("Home Page Categories:", categories);
+  }, [categories]);
 
   // SCROLL TO CATEGORY
   useEffect(() => {
