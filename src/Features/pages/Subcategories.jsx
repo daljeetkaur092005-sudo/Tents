@@ -2,10 +2,14 @@
 import React from "react";
 import { Link, useParams } from "react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { categories } from "../components/categoriesData"
+
+import { useCategories } from "../utils/categoryStore";
 
 const Subcategories = () => {
   const { id } = useParams();
+
+  // Get updated categories from shared store
+  const categories = useCategories();
 
   const category = categories.find((item) => item.id === id);
 
@@ -16,6 +20,7 @@ const Subcategories = () => {
           <h2 className="text-2xl font-bold text-[#49372E]">
             Category Not Found
           </h2>
+
           <Link
             to="/"
             className="inline-block mt-4 text-[#A65D42] underline"
@@ -67,6 +72,7 @@ const Subcategories = () => {
                 to={`/category/${id}/${sub.id}`}
                 className="group bg-white rounded-t-[20px] rounded-bl-[5px] rounded-br-[30px] overflow-hidden border border-[#E8D4C9] hover:border-[#A65D42] transition-all duration-300 hover:-translate-y-1"
               >
+
                 {/* Image */}
                 <div className="relative aspect-[4/4.2] overflow-hidden bg-[#F3E3D8]">
 
@@ -81,10 +87,12 @@ const Subcategories = () => {
                   <div className="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-white flex items-center justify-center text-[#A65D42] group-hover:bg-[#A65D42] group-hover:text-white transition-all">
                     <ArrowRight size={17} />
                   </div>
+
                 </div>
 
                 {/* Content */}
                 <div className="p-3 sm:p-4">
+
                   <h2 className="text-sm sm:text-base font-semibold text-[#49372E] group-hover:text-[#A65D42] transition-colors line-clamp-2">
                     {sub.title}
                   </h2>
@@ -92,22 +100,27 @@ const Subcategories = () => {
                   <p className="text-xs text-[#9A8679] mt-2">
                     Explore Collection
                   </p>
+
                 </div>
+
               </Link>
             ))}
 
           </div>
         ) : (
           <div className="text-center py-16">
+
             <h2 className="text-xl font-semibold text-[#49372E]">
               No Subcategories Available
             </h2>
+
             <Link
               to={`/category/${id}/all`}
               className="inline-block mt-4 px-6 py-3 rounded-full bg-[#49372E] text-white"
             >
               View Products
             </Link>
+
           </div>
         )}
 

@@ -170,7 +170,6 @@ const rawCategories = [
 
 // --------------------------------------------------
 // PRODUCT DATA
-// Har category aur subcategory ke products yahan add karo.
 // --------------------------------------------------
 
 const productData = {
@@ -180,31 +179,31 @@ const productData = {
     {
       id: "shamiyana-1",
       title: "KCK 2025 F-01 B (Pink)",
-        image: "/categories/imgone.webp",
+      image: "/categories/imgone.webp",
       price: "Price on Request",
     },
     {
       id: "shamiyana-2",
       title: "KCK 2025 F-01 A (Pigeon)",
-        image: "/categories/imgone.webp",
+      image: "/categories/imgone.webp",
       price: "Price on Request",
     },
     {
       id: "shamiyana-3",
       title: "KCK 2025 F-02 B (Peach)",
-        image: "/categories/imgone.webp",
+      image: "/categories/imgone.webp",
       price: "Price on Request",
     },
     {
       id: "shamiyana-4",
       title: "KCK 2025 F-02 A (Pink)",
-        image: "/categories/imgone.webp",
+      image: "/categories/imgone.webp",
       price: "Price on Request",
     },
     {
       id: "shamiyana-5",
       title: "KCK 2025 F-03",
-        image: "/categories/imgone.webp",
+      image: "/categories/imgone.webp",
       price: "Price on Request",
     },
     {
@@ -213,40 +212,40 @@ const productData = {
       image: "/categories/imgone.webp",
       price: "Price on Request",
     },
-       {
+    {
       id: "shamiyana-7",
       title: "KCK 2025 F-01 B (Pink)",
-        image: "/categories/imgone.webp",
+      image: "/categories/imgone.webp",
       price: "Price on Request",
     },
     {
       id: "shamiyana-8",
       title: "KCK 2025 F-01 A (Pigeon)",
-        image: "/categories/imgone.webp",
+      image: "/categories/imgone.webp",
       price: "Price on Request",
     },
     {
       id: "shamiyana-9",
       title: "KCK 2025 F-02 B (Peach)",
-        image: "/categories/imgone.webp",
+      image: "/categories/imgone.webp",
       price: "Price on Request",
     },
     {
       id: "shamiyana-10",
       title: "KCK 2025 F-02 A (Pink)",
-        image: "/categories/imgone.webp",
+      image: "/categories/imgone.webp",
       price: "Price on Request",
     },
     {
       id: "shamiyana-11",
       title: "KCK 2025 F-03",
-        image: "/categories/imgone.webp",
+      image: "/categories/imgone.webp",
       price: "Price on Request",
     },
     {
       id: "shamiyana-12",
       title: "KCK 2025 F-12",
-        image: "/categories/imgone.webp",
+      image: "/categories/imgone.webp",
       price: "Price on Request",
     },
   ],
@@ -255,115 +254,119 @@ const productData = {
     {
       id: "fancy-1",
       title: "Royal Fancy Ceiling Design",
-       image: "/categories/imgtwo.webp",
+      image: "/categories/imgtwo.webp",
       price: "Price on Request",
     },
     {
       id: "fancy-2",
       title: "Premium Zalar Ceiling",
-          image: "/categories/imgtwo.webp",
+      image: "/categories/imgtwo.webp",
       price: "Price on Request",
     },
     {
       id: "fancy-3",
       title: "Royal Fancy Ceiling Design",
-        image: "/categories/imgtwo.webp",
+      image: "/categories/imgtwo.webp",
       price: "Price on Request",
     },
     {
       id: "fancy-4",
       title: "Premium Zalar Ceiling",
-        image: "/categories/imgtwo.webp",
+      image: "/categories/imgtwo.webp",
       price: "Price on Request",
     },
     {
       id: "fancy-5",
       title: "Royal Fancy Ceiling Design",
-          image: "/categories/imgtwo.webp",
+      image: "/categories/imgtwo.webp",
       price: "Price on Request",
     },
     {
       id: "fancy-6",
       title: "Premium Zalar Ceiling",
-          image: "/categories/imgtwo.webp",
+      image: "/categories/imgtwo.webp",
       price: "Price on Request",
     },
   ],
 
   "digital-ceiling": [
-        {
+    {
       id: "digital-1",
       title: "Fancy Cushion Cover",
-          image: "/categories/imgthree.webp",
+      image: "/categories/imgthree.webp",
       price: "Price on Request",
     },
     {
       id: "digital-2",
       title: "Printed_01",
-          image: "/categories/imgthree.webp",
+      image: "/categories/imgthree.webp",
       price: "Price on Request",
     },
-        {
+    {
       id: "digital-3",
       title: "Printed_02",
-          image: "/categories/imgthree.webp",
+      image: "/categories/imgthree.webp",
       price: "Price on Request",
     },
     {
       id: "digital-4",
       title: "Printed_03",
-          image: "/categories/imgthree.webp",
+      image: "/categories/imgthree.webp",
       price: "Price on Request",
     },
-      {
+    {
       id: "digital-5",
       title: "Printed_04",
-          image: "/categories/imgthree.webp",
+      image: "/categories/imgthree.webp",
       price: "Price on Request",
     },
-       {
+    {
       id: "digital-6",
       title: "Printed_05",
-          image: "/categories/imgthree.webp",
+      image: "/categories/imgthree.webp",
       price: "Price on Request",
     },
   ],
-  "parda-curtain": [   {
+
+  "parda-curtain": [
+    {
       id: "parda-curtain-01",
       title: "2026_Backdrop_1301",
-          image: "/categories/imgfour.webp",
+      image: "/categories/imgfour.webp",
       price: "Price on Request",
     },
     {
-        id: "parda-curtain-02",
+      id: "parda-curtain-02",
       title: "2026_Backdrop_1309",
-           image: "/categories/imgfour.webp",
-      price: "Price on Request",
-    },
-        {
-      id: "parda-curtain-03",
-       title: "2026_Backdrop_1308",
-             image: "/categories/imgfour.webp",
+      image: "/categories/imgfour.webp",
       price: "Price on Request",
     },
     {
-       id: "parda-curtain-04",
-       title: "2026_Backdrop_1305",
-             image: "/categories/imgfour.webp",
+      id: "parda-curtain-03",
+      title: "2026_Backdrop_1308",
+      image: "/categories/imgfour.webp",
       price: "Price on Request",
     },
-      {
-        id: "parda-curtain-05",
-       title: "2026_Backdrop_1306",
-             image: "/categories/imgfour.webp",
+    {
+      id: "parda-curtain-04",
+      title: "2026_Backdrop_1305",
+      image: "/categories/imgfour.webp",
       price: "Price on Request",
     },
-       {
-        id: "parda-curtain-06",
-       title: "2026_Backdrop_1305",
-          image: "/categories/imgfour.webp",
+    {
+      id: "parda-curtain-05",
+      title: "2026_Backdrop_1306",
+      image: "/categories/imgfour.webp",
       price: "Price on Request",
-    },],
+    },
+    {
+      id: "parda-curtain-06",
+      title: "2026_Backdrop_1305",
+      image: "/categories/imgfour.webp",
+      price: "Price on Request",
+    },
+  ],
+
   scroll: [],
   "spandex-backdrops": [],
   "entry-scroll": [],
@@ -383,7 +386,7 @@ const productData = {
   "taiwan-6ft": [],
   "digital-parda": [],
 
-  // Mandap Fabric subcategory products
+  // Mandap Fabric products
 
   "mandap-fabric/chandani": [
     {
@@ -421,7 +424,7 @@ const productData = {
   "mandap-fabric/talwan-plain": [],
   "mandap-fabric/velvet": [],
 
-  // Printed Fabrics subcategory products
+  // Printed Fabrics products
 
   "printed-fabrics/printed-american": [
     {
@@ -438,76 +441,80 @@ const productData = {
     },
   ],
 
-  "printed-fabrics/printed-bright-lycra": [  {
+  "printed-fabrics/printed-bright-lycra": [
+    {
       id: "printed-fabrics-1",
       title: "American Print Floral",
-       image: "/categories/imgeight.webp",
+      image: "/categories/imgeight.webp",
       price: "Price on Request",
     },
     {
-        id: "printed-fabrics-2",
+      id: "printed-fabrics-2",
       title: "American Print Designer",
-       image: "/categories/imgthree.webp",
+      image: "/categories/imgthree.webp",
       price: "Price on Request",
-    },],
+    },
+  ],
+
   "printed-fabrics/printed-micro-rotto": [],
   "printed-fabrics/printed-knitting": [],
 
-  // Fancy Fabrics subcategory products
+  // Fancy Fabrics products
 
   "fancy-fabrics/foil": [
     {
-       id: "foil-01",
+      id: "foil-01",
       title: "American Print Floral",
-        image: "/categories/imgeight.webp",
+      image: "/categories/imgeight.webp",
       price: "Price on Request",
     },
     {
-        id: "foil-02",
+      id: "foil-02",
       title: "American Print Designer",
-        image: "/categories/imgeight.webp",
-      price: "Price on Request",
-    },
-      {
-       id: "foil-03",
-      title: "American Print Floral",
-        image: "/categories/imgeight.webp",
+      image: "/categories/imgeight.webp",
       price: "Price on Request",
     },
     {
-        id: "foil-04",
+      id: "foil-03",
+      title: "American Print Floral",
+      image: "/categories/imgeight.webp",
+      price: "Price on Request",
+    },
+    {
+      id: "foil-04",
       title: "American Print Designer",
-        image: "/categories/imgeight.webp",
+      image: "/categories/imgeight.webp",
       price: "Price on Request",
     },
   ],
-  "fancy-fabrics/all-over-sequence": [
 
-     {
-       id: "all-over-sequence-01",
+  "fancy-fabrics/all-over-sequence": [
+    {
+      id: "all-over-sequence-01",
       title: "American Print Floral",
-        image: "/categories/imgseven.webp",
+      image: "/categories/imgseven.webp",
       price: "Price on Request",
     },
     {
-        id: "all-over-sequence02",
+      id: "all-over-sequence02",
       title: "American Print Designer",
-        image: "/categories/imgseven.webp",
-      price: "Price on Request",
-    },
-      {
-       id: "all-over-sequence-03",
-      title: "American Print Floral",
-        image: "/categories/imgseven.webp",
+      image: "/categories/imgseven.webp",
       price: "Price on Request",
     },
     {
-        id: "all-over-sequence-04",
+      id: "all-over-sequence-03",
+      title: "American Print Floral",
+      image: "/categories/imgseven.webp",
+      price: "Price on Request",
+    },
+    {
+      id: "all-over-sequence-04",
       title: "American Print Designer",
-        image: "/categories/imgseven.webp",
+      image: "/categories/imgseven.webp",
       price: "Price on Request",
     },
   ],
+
   "fancy-fabrics/khichdi-velvet": [],
   "fancy-fabrics/plain-fur": [],
   "fancy-fabrics/fur-with-sequence-work": [],
@@ -519,7 +526,7 @@ const productData = {
   "fancy-fabrics/butterfly": [],
   "fancy-fabrics/russel-net": [],
 
-  // Carpets subcategory products
+  // Carpets products
 
   "carpets/plain-carpets": [],
   "carpets/printed-carpets": [],
@@ -542,7 +549,6 @@ const makeSlug = (title) =>
 // --------------------------------------------------
 
 export const categories = rawCategories.map((category) => {
-  // Category has subcategories
   if (category.subcategories?.length > 0) {
     return {
       ...category,
@@ -560,7 +566,6 @@ export const categories = rawCategories.map((category) => {
     };
   }
 
-  // Category has direct products
   return {
     ...category,
     products: productData[category.id] || [],

@@ -11,17 +11,16 @@ import {
   X,
 } from "lucide-react";
 
-import { categories } from "../components/categoriesData";
+import { useCategories } from "../utils/categoryStore";
 
 const Products = () => {
   const { id, subId } = useParams();
 
+  const categories = useCategories();
+
   const [search, setSearch] = useState("");
   const [wishlist, setWishlist] = useState([]);
   const [sortBy, setSortBy] = useState("default");
-
-  // Image Preview State
-  const [selectedImage, setSelectedImage] = useState(null);
 
   const category = categories.find((item) => item.id === id);
 
@@ -29,6 +28,7 @@ const Products = () => {
     (sub) => sub.id === subId
   );
 
+  // Get Products
   const products = useMemo(() => {
     if (!category) return [];
 
@@ -39,6 +39,7 @@ const Products = () => {
     return selectedSubcategory?.products || [];
   }, [category, subId, selectedSubcategory]);
 
+  // Search and Sorting
   const filteredProducts = useMemo(() => {
     let result = products.filter((product) =>
       product.title.toLowerCase().includes(search.toLowerCase())
@@ -53,6 +54,7 @@ const Products = () => {
     return result;
   }, [products, search, sortBy]);
 
+  // Wishlist
   const toggleWishlist = (productId) => {
     setWishlist((prev) =>
       prev.includes(productId)
@@ -64,6 +66,7 @@ const Products = () => {
   const pageTitle =
     subId === "all" ? category?.title : selectedSubcategory?.title;
 
+  // Not Found
   if (!category || (subId !== "all" && !selectedSubcategory)) {
     return (
       <div className="flex min-h-[60vh] flex-col items-center justify-center bg-[#FFFAF5] px-4">
@@ -187,16 +190,23 @@ const Products = () => {
                 className="group overflow-hidden rounded-xl border border-[#F0E3DA] bg-white shadow-[0_2px_9px_rgba(73,55,46,0.10)] transition duration-300 hover:-translate-y-1 hover:shadow-lg"
               >
 
-                {/* Product Image */}
+                {/* Product Image - Direct Open */}
                 <div className="aspect-square w-full overflow-hidden bg-[#F3E3D8]">
 
-                  <img
-                    src={product.image}
-                    alt={product.title}
-                    loading="lazy"
-                    onClick={() => setSelectedImage(product)}
-                    className="block h-full w-full cursor-zoom-in object-cover transition duration-500 group-hover:scale-105"
-                  />
+                  <a
+                    href={product.image}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Open ${product.title} image`}
+                    className="block h-full w-full cursor-zoom-in"
+                  >
+                    <img
+                      src={product.image}
+                      alt={product.title}
+                      loading="lazy"
+                      className="block h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    />
+                  </a>
 
                 </div>
 
@@ -280,6 +290,7 @@ const Products = () => {
                   </a>
 
                 </div>
+
               </div>
 
             ))}
@@ -318,43 +329,6 @@ const Products = () => {
         )}
 
       </main>
-
-      {/* IMAGE PREVIEW MODAL */}
-      {selectedImage && (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4"
-          onClick={() => setSelectedImage(null)}
-        >
-
-          {/* Close Button */}
-          <button
-            onClick={() => setSelectedImage(null)}
-            className="absolute right-5 top-5 z-10 rounded-full bg-white p-2 text-[#49372E] shadow-lg transition hover:bg-[#F3E3D8]"
-            aria-label="Close image"
-          >
-            <X size={24} />
-          </button>
-
-          {/* Preview Image */}
-          <div
-            className="flex max-h-[90vh] max-w-5xl flex-col items-center"
-            onClick={(e) => e.stopPropagation()}
-          >
-
-            <img
-              src={selectedImage.image}
-              alt={selectedImage.title}
-              className="max-h-[80vh] max-w-full rounded-xl object-contain"
-            />
-
-            <h2 className="mt-4 text-center text-base font-semibold text-white">
-              {selectedImage.title}
-            </h2>
-
-          </div>
-
-        </div>
-      )}
 
     </div>
   );

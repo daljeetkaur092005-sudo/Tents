@@ -219,7 +219,7 @@ export default function Navbar() {
             </Link>
 
             <a
-              href="tel:+910000000000"
+              href="tel:+91000000000"
               aria-label="Call us"
               className="hidden text-white transition hover:scale-110 sm:block"
             >
@@ -227,7 +227,7 @@ export default function Navbar() {
             </a>
 
             <a
-              href="https://wa.me/910000000000"
+              href="https://wa.me/8948875788"
               target="_blank"
               rel="noreferrer"
               aria-label="WhatsApp"

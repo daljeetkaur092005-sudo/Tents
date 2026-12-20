@@ -8,7 +8,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 
-import { categories } from "../components/categoriesData";
+import { useCategories } from "../utils/categoryStore";
 
 // HERO SLIDER IMAGES
 const heroImages = [
@@ -46,6 +46,9 @@ const slideVariants = {
 };
 
 export default function Home() {
+  // SHARED CATEGORY DATA
+  const categories = useCategories();
+
   const [currentImage, setCurrentImage] = useState(0);
   const [direction, setDirection] = useState(1);
 
