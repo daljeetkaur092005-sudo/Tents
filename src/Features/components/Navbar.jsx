@@ -26,6 +26,12 @@ export default function Navbar() {
   const navigate = useNavigate();
   const location = useLocation();
 
+  const WHATSAPP_NUMBER = "918948875788";
+
+  const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+    "Hello, I am interested in NewPali Tents. Please share more details."
+  )}`;
+
   const PRIMARY = "#A65D42";
   const SIDEBAR_BG = "#FFF5F0";
   const TEXT = "#49372E";
@@ -131,12 +137,10 @@ export default function Navbar() {
   return (
     <>
       {/* NAVBAR */}
-
       <header className="sticky top-0 z-50 border-b border-[#8E4935] bg-[#A65D42] shadow-md">
         <div className="mx-auto flex h-[70px] max-w-[1600px] items-center justify-between px-3 sm:h-[72px] sm:px-6 lg:h-[76px] lg:px-10">
 
           {/* LEFT SIDE */}
-
           <div className="flex min-w-0 items-center gap-3 sm:gap-4">
             <motion.button
               type="button"
@@ -152,7 +156,6 @@ export default function Navbar() {
           </div>
 
           {/* DESKTOP NAVIGATION */}
-
           <nav className="hidden items-center gap-1 lg:flex">
             {navLinks.map((link, index) => (
               <motion.div
@@ -191,7 +194,6 @@ export default function Navbar() {
           </nav>
 
           {/* RIGHT ICONS */}
-
           <div className="flex shrink-0 items-center gap-3 sm:gap-5">
 
             <div className="hidden items-center gap-2 rounded-full border border-[#D99B7F] bg-[#914B35] px-3 py-2 xl:flex">
@@ -226,14 +228,20 @@ export default function Navbar() {
               <Phone size={24} />
             </a>
 
+            {/* WHATSAPP BUTTON */}
             <a
-              href="https://wa.me/8948875788"
+              href={WHATSAPP_URL}
               target="_blank"
-              rel="noreferrer"
-              aria-label="WhatsApp"
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-[#25D366] text-white transition hover:scale-110"
+              rel="noopener noreferrer"
+              aria-label="Chat with us on WhatsApp"
+              title="Chat on WhatsApp"
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-[#25D366] text-white transition hover:scale-110 hover:bg-[#1EBE5D]"
             >
-              <svg viewBox="0 0 24 24" className="h-6 w-6" fill="currentColor">
+              <svg
+                viewBox="0 0 24 24"
+                className="h-6 w-6"
+                fill="currentColor"
+              >
                 <path d="M12.04 2a9.87 9.87 0 0 0-8.48 14.93L2.2 22l5.2-1.36A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.17 8.17 0 0 1-4.16-1.14l-.3-.18-3.08.8.82-3-.2-.31A8.18 8.18 0 1 1 12.04 20.1Zm4.49-6.13c-.25-.12-1.48-.73-1.71-.81-.23-.09-.4-.12-.57.12-.17.25-.65.81-.8.97-.15.17-.3.19-.55.06-.25-.12-1.05-.39-2-1.24-.74-.66-1.24-1.48-1.39-1.73-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.57-1.38-.78-1.89-.2-.49-.41-.42-.57-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.44 1.03 2.61c.12.17 1.77 2.7 4.29 3.78.6.26 1.07.42 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.48-.61 1.69-1.2.21-.58.21-1.08.15-1.19-.06-.1-.23-.16-.48-.29Z" />
               </svg>
             </a>
@@ -253,17 +261,16 @@ export default function Navbar() {
             >
               <UserRound size={22} />
             </button>
+
           </div>
         </div>
       </header>
 
       {/* MOBILE SIDEBAR */}
-
       <AnimatePresence>
         {isOpen && (
           <>
             {/* BACKDROP */}
-
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -273,7 +280,6 @@ export default function Navbar() {
             />
 
             {/* SIDEBAR */}
-
             <motion.aside
               variants={sidebarVariants}
               initial="hidden"
@@ -282,8 +288,7 @@ export default function Navbar() {
               className="fixed inset-y-0 left-0 z-[70] flex h-[100dvh] w-[310px] max-w-[88vw] flex-col overflow-hidden bg-[#FFF5F0] shadow-2xl lg:hidden"
             >
 
-              {/* SIDEBAR HEADER - FIXED */}
-
+              {/* SIDEBAR HEADER */}
               <div className="relative flex h-[125px] min-h-[125px] shrink-0 flex-col justify-center border-b border-[#8E4935] bg-[#A65D42] px-6">
                 <button
                   type="button"
@@ -298,7 +303,6 @@ export default function Navbar() {
               </div>
 
               {/* SIDEBAR LINKS */}
-
               <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-[#FFF5F0] px-4 py-5">
                 <nav className="flex flex-col gap-2">
                   {sidebarLinks.map((link, index) => {
@@ -361,15 +365,27 @@ export default function Navbar() {
                     );
                   })}
                 </nav>
+
+                {/* MOBILE WHATSAPP LINK */}
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={closeMenu}
+                  className="mt-5 flex min-h-[50px] items-center justify-center gap-3 rounded-lg bg-[#25D366] px-4 text-sm font-semibold text-white transition hover:bg-[#1EBE5D]"
+                >
+                  <Phone size={19} />
+                  Chat on WhatsApp
+                </a>
               </div>
 
-              {/* SIDEBAR FOOTER - FIXED */}
-
+              {/* SIDEBAR FOOTER */}
               <div className="flex h-[65px] min-h-[65px] shrink-0 items-center justify-center border-t border-[#8E4935] bg-[#A65D42] px-4">
                 <p className="text-center text-[11px] font-bold tracking-[3px] text-[#FFE5D2]">
                   NEWPALI TENTS
                 </p>
               </div>
+
             </motion.aside>
           </>
         )}
@@ -377,4 +393,3 @@ export default function Navbar() {
     </>
   );
 }
-
